@@ -7,7 +7,7 @@ using StarTEDSystem.Entities;
 
 namespace StarTEDSystem.DAL;
 
-public partial class StarTEDContext : DbContext
+internal partial class StarTEDContext : DbContext
 {
     public StarTEDContext(DbContextOptions<StarTEDContext> options)
         : base(options)

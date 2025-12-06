@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using StarTED.Components;
+using StarTEDSystem;
 
 namespace StarTED
 {
@@ -8,23 +10,26 @@ namespace StarTED
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            string connectionString = builder.Configuration.GetConnectionString("StarTEDDb");
+
             builder.Services.AddRazorComponents()
-                .AddInteractiveServerComponents();
+                            .AddInteractiveServerComponents();
+            builder.Services.AddBlazorBootstrap();
+
+            builder.Services.StarTEDExtensionServices(db => db.UseSqlServer(connectionString));
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
-                app.UseExceptionHandler("/Error");
+                app.UseExceptionHandler("/Error", createScopeForErrors: true);
             }
 
             app.UseAntiforgery();
 
             app.MapStaticAssets();
             app.MapRazorComponents<App>()
-                .AddInteractiveServerRenderMode();
+               .AddInteractiveServerRenderMode();
 
             app.Run();
         }

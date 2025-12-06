@@ -18,30 +18,19 @@ namespace StarTEDSystem.BLL
             _context = context;
         }
 
-        public List<School> GetSchool()
+        public School School_Get (string schoolCode)
         {
             return _context.Schools
-                           .OrderBy(s => s.SchoolName)
-                           .ToList();
+                           .FirstOrDefault(s => s.SchoolCode == schoolCode);
         }
 
-        public List<StarTEDSystem.Entities.Program> Program_ByName (string partialName)
+        public List<StarTEDSystem.Entities.Program> Programs_thatContain(string searchTerm)
         {
             return _context.Programs
-                           .Include(p => p.SchoolCode)
+                           .Where(p => p.ProgramName
+                           .Contains(searchTerm))
                            .OrderBy(p => p.ProgramName)
                            .ToList();
-        }
-
-        public StarTEDSystem.Entities.Program Program_Get (int programID)
-        {
-            return (Program)_context.Programs.Include(p => p.SchoolCode).Where(p => p.ProgramID == programID);
-        }
-
-        public int Program_CourseCount (int programID)
-        {
-            return _context.ProgramCourses
-                           .Count(p => p.ProgramID == programID);
         }
     }
 }

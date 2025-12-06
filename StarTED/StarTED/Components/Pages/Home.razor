@@ -2,6 +2,62 @@
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>StarTED - A03 Programs</h1>
 
-Welcome to your new app.
+<div style="display: flex; align-items: center; margin-bottom: 16px; margin-right: 16px">
+    <img src="Images/gta.png" alt="Logo" style="height:80px;" />
+    <h1>StarTED</h1>
+</div>
+
+<section class="mb-4">
+	<h2>Deliverable description</h2>
+	<p>
+        This project contains two components: <strong>Query</strong> and
+        <strong>CRUD</strong>, based on the StarTED database tables
+        Programs, Schools, and ProgramCourses.
+	</p>
+	<p>
+        The <strong>Query</strong> component wants a list of Programs
+        based on a user-supplied search term where the user enters a program name or
+        partial program name and the component produces a tabular report of all
+        programs whose ProgramName contains the search term. Each result row 
+        shows the Program Name, Diploma Name, School Name, Tuition amounts, International
+        Tuition. The Query presents the results using pagination.
+	</p>
+    <p>
+        The <strong>CRUD</strong> component is used for single-item maintenance of
+        Program records, creating new programs, viewing program
+        details, updating existing programs, and deleting programs. A program 
+        cannot be deleted if it has associated ProgramCourses, a program’s tuition 
+        values cannot be negative, and duplicate program names within the same school are not
+        allowed. School selection must be performed using a dropdown list that
+        displays School Names with an initial prompt line.
+    </p>
+</section>
+
+<section class="mb-4">
+    <h2>
+        Known Bugs
+    </h2>
+    <ul>
+        <li>
+            None
+        </li>
+    </ul>
+</section>
+
+<section class="mb-4">
+    <h2>
+        ERD
+    </h2>
+    <img src="Images/ERD.png" alt="A03 Programs ERD" />
+</section>
+
+<section class="mb-4">
+    <h2>
+        Site-styling decision
+    </h2>
+    <p>
+        Bootstrap
+    </p>
+</section>
