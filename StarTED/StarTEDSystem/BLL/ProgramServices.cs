@@ -32,5 +32,18 @@ namespace StarTEDSystem.BLL
                            .OrderBy(p => p.ProgramName)
                            .ToList();
         }
+
+        public List<School> School_List()
+        {
+            return _context.Schools
+                           .OrderBy(s => s.SchoolName)
+                           .ToList();
+        }
+
+        public int Program_CourseCount(int programID)
+        {
+            return _context.ProgramCourses
+                           .Count(p => p.ProgramID == programID);
+        }
     }
 }
