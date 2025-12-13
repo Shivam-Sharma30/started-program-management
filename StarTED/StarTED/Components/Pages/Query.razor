@@ -112,12 +112,12 @@ else
         try
         {
             errorMessage = "";
-
-            List<StarTEDSystem.Entities.Program> result =
-                ProgramServices.Programs_thatContain(searchTerm);
-
-            programs = result;
-
+            if (searchTerm != "")
+            {
+                List<StarTEDSystem.Entities.Program> result =
+                    ProgramServices.Programs_thatContain(searchTerm);
+                programs = result;
+            }
             currentPage = 1;
 
             if (programs.Count == 0)
