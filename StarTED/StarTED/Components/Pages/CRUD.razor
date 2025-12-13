@@ -1,7 +1,99 @@
 ﻿@page "/crud"
 @page "/crud/{ProgramID:int}"
+@rendermode InteractiveServer
+
+@using StarTEDSystem.BLL
+@using StarTEDSystem.Entities
+
+@inject ProgramServices programServices
 
 <PageTitle>CRUD</PageTitle>
+
+<h1>Create / Read / Update / Delete</h1>
+
+@if (errorMessage != "")
+{
+	<div class="alert alert-danger">@errorMessage</div>
+}
+<EditForm Model="program" OnValidSubmit="Submit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Program Name</label>
+        <InputText class="form-control" @bind-Value="program.ProgramName" /> 
+        <ValidationMessage For="() => program.ProgramName" />
+
+        <label class="form-label">Diploma Name</label>
+        <InputText class="form-control" @bind-Value="program.DiplomaName" />
+        <ValidationMessage For="() => program.DiplomaName" />
+
+        <label class="form-label">School</label>
+        <InputSelect class="form-control" @bind-Value="program.SchoolCode">
+            <option value="">-- select school --</option>
+            @foreach (School s in schools)
+            {
+                <option value="@s.SchoolCode">@s.SchoolName</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="() => program.SchoolCode" />
+
+        <label class="form-label">Tuition</label>
+        <InputNumber class="form-control"
+                     @bind-Value="program.Tuition" />
+        <ValidationMessage For="() => program.Tuition" />
+
+        <label class="form-label">International Tuition</label>
+        <InputNumber class="form-control"
+                     @bind-Value="program.InternationalTuition" />
+        <ValidationMessage For="() => program.InternationalTuition" />
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">
+                Save
+            </button>
+
+            <button type="button" class="btn btn-secondary ms-2" @onclick="Cancel">
+                Cancel
+            </button>
+
+            @if (programID > 0)
+            {
+                <button type="button" class="btn btn-danger ms-2" @onclick="Delete">
+                    Delete
+                </button>
+            }
+        </div>
+    </div>
+</EditForm>
 @code {
 
+    public int programID { get; set; }
+
+    private StarTEDSystem.Entities.Program program =
+        new StarTEDSystem.Entities.Program();
+
+    private List<School> schools = new List<School>();
+    private string errorMessage = "";
+
+    protected override void OnInitialized()
+    {
+        schools = programServices.School_List();
+
+        if (programID > 0)
+        {
+            program = programServices.Programs_GetbyID(programID);
+        }
+    }
+
+    private void Submit()
+    {
+        try
+        {
+            if (programID == 0)
+            {
+                
+            }
+        }
+    }
 }
