@@ -11,9 +11,9 @@
 
 <h1>Create / Read / Update / Delete</h1>
 
-@if (errorMessage != "")
+@if (message != "")
 {
-	<div class="alert alert-danger">@errorMessage</div>
+	<div class="alert alert-info">@message</div>
 }
 <EditForm Model="program" OnValidSubmit="Submit">
     <DataAnnotationsValidator />
@@ -67,14 +67,14 @@
     </div>
 </EditForm>
 @code {
-
+    [Parameter]
     public int programID { get; set; }
 
     private StarTEDSystem.Entities.Program program =
         new StarTEDSystem.Entities.Program();
 
     private List<School> schools = new List<School>();
-    private string errorMessage = "";
+    private string message = "";
 
     protected override void OnInitialized()
     {
@@ -92,8 +92,51 @@
         {
             if (programID == 0)
             {
-                
+                programServices.Program_Add(program);
+                message = "Program added successfully.";
             }
+            else
+            {
+                programServices.Program_Update(program);
+                message = "Program updated successfully.";
+            }
+        }
+        catch (Exception ex)
+        {
+            message = ex.Message;
+        }
+    }
+
+    private void Delete()
+    {
+        try
+        {
+            programServices.Program_Delete(programID);
+            message = "Program deleted successfully.";
+        }
+        catch(Exception ex)
+        {
+            message = ex.Message;
+        }
+    }
+
+    private void Cancel()
+    {
+        try
+        {
+            int rowsaffected = programServices.Program_Delete(programID);
+            if (rowsaffected == 0)
+            {
+                message = $"Program {program.ProgramName} (ID: {program.ProgramID}) discontinued failed";
+            }
+            else
+            {
+                message = $"Program {program.ProgramName} (ID: {program.ProgramID}) has been discontinued.";
+            }
+        }
+        catch(Exception ex)
+        {
+            message = ex.Message;
         }
     }
 }

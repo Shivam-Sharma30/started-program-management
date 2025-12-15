@@ -14,24 +14,26 @@ public partial class Program
     [Key]
     public int ProgramID { get; set; }
 
-    [Required]
-    [StringLength(100)]
+    [Required(ErrorMessage = "Program name is required.")]
+    [StringLength(100, ErrorMessage = "Program name cannot exceed 100 characters.")]
     [Unicode(false)]
     public string ProgramName { get; set; }
 
-    [StringLength(100)]
+    [StringLength(100, ErrorMessage = "Diploma name cannot exceed 100 characters.")]
     [Unicode(false)]
     public string DiplomaName { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "A school must be selected.")]
     [StringLength(10)]
     [Unicode(false)]
     public string SchoolCode { get; set; }
 
     [Column(TypeName = "money")]
+    [Range(0, double.MaxValue, ErrorMessage = "Tuition cannot be negative.")]
     public decimal Tuition { get; set; }
 
     [Column(TypeName = "money")]
+    [Range(0, double.MaxValue, ErrorMessage = "International tuition cannot be negative.")]
     public decimal InternationalTuition { get; set; }
 
     [InverseProperty("Program")]

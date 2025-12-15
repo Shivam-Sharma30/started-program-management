@@ -52,8 +52,8 @@ namespace StarTEDSystem.BLL
 
         public StarTEDSystem.Entities.Program Programs_GetbyID(int programID)
         {
-            return (Program)_context.Programs
-                           .Where(p => p.ProgramID == programID);
+            return _context.Programs
+                           .FirstOrDefault(p => p.ProgramID == programID);
         }
 
         public void Program_Add(StarTEDSystem.Entities.Program item)
@@ -77,7 +77,7 @@ namespace StarTEDSystem.BLL
 
         public int Program_Update(StarTEDSystem.Entities.Program item)
         {
-            if (!Program_Exists(item.ProgramName, item.SchoolCode, item.ProgramID))
+            if (Program_Exists(item.ProgramName, item.SchoolCode, item.ProgramID))
             {
                 throw new Exception("A program with this name doesn't exist.");
             }
@@ -105,7 +105,7 @@ namespace StarTEDSystem.BLL
             }
 
             EntityEntry<StarTEDSystem.Entities.Program> updating = _context.Entry(existing);
-            updating.State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+            updating.State = Microsoft.EntityFrameworkCore.EntityState.Deleted;
             return _context.SaveChanges();
         }
     }
